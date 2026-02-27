@@ -1,0 +1,31 @@
+<div class="container">
+    <h2>Add New Suggestion</h2>
+
+<form [formGroup]="suggForm"  (ngSubmit)="getFormValues()">
+
+    <label for="">Titre</label>
+    <input type="text" formControlName="title" class="form-control">
+<!-- 
+    <span class="text-danger"  *ngIf="title?.invalid && title?.touched" >Wrong Field</span> -->
+    <span class="text-danger"  *ngIf="title?.errors?.['required'] && title?.touched" >Title is required</span>
+    <span class="text-danger"  *ngIf="title?.errors?.['minlength'] && title?.touched" >Title must be at least 3 characters long</span>
+
+<div>
+
+    <label for="">Description</label>
+    <textarea formControlName="description" class="form-control"></textarea>
+    <span class="text-danger" *ngIf="suggForm.get('description')?.hasError('required') && suggForm.get('description')?.touched" >Description is required</span>
+    <span class="text-danger"  *ngIf="suggForm.get('description')?.hasError('minlength')  && suggForm.get('description')?.touched"> Min 10 cars</span>
+</div>
+
+    <label for="">Category</label>
+    <input type="text" formControlName="category" class="form-control">
+
+    <label for="">Date</label>
+    <input type="text" formControlName="date" class="form-control" readonly>
+
+    <button type="submit" class="btn btn-primary" >Submit</button>
+
+
+</form>
+</div>
