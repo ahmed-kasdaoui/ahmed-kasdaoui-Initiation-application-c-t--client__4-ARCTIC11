@@ -1,8 +1,16 @@
-<div class="header">
-    <h2>{{sugg?.title}}</h2>
+<div *ngIf="sugg">
+  <div class="header">
+    <h2>{{ sugg.title }}</h2>
     <div class="meta">
-      <span class="category">{{sugg?.category}}</span>
-      <span class="date">{{sugg?.date | date:'yy/MM/dd'}}</span>
+      <span class="category">{{ sugg.category }}</span>
+      <span class="date">{{ sugg.date | date:'yy/MM/dd' }}</span>
     </div>
-    <button (click)="back()">Back to list</button>
+    <p>{{ sugg.description }}</p>
+    <p><strong>Statut:</strong> {{ sugg.status }}</p>
+    <p><strong>Likes:</strong> {{ sugg.nbrLike }}</p>
+
+    <button (click)="update()">✏️ Modifier</button>
+    <button (click)="delete()">🗑️ Supprimer</button>
+    <button (click)="back()">← Retour</button>
   </div>
+</div>

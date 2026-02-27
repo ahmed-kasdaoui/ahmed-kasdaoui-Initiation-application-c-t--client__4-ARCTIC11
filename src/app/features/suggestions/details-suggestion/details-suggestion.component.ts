@@ -1,49 +1,42 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Suggestion } from '../../../models/suggestion';
-import { SuggestionService } from '../../../shared/suggestion.service';
+import { SuggestionService } from '../../../core/Services/suggestion.service';
 
 @Component({
   selector: 'app-details-suggestion',
   templateUrl: './details-suggestion.component.html',
   styleUrl: './details-suggestion.component.css'
 })
-export class DetailsSuggestionComponent {
+export class DetailsSuggestionComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute, private r: Router){}
-id!:number;
-sugg!:Suggestion | undefined;
-options:any[]=[];
-suggestions!: Suggestion[]; 
-searchTerm: string = '';
-suggS=inject(SuggestionService);
+  id!: number;
+  sugg!: Suggestion;
 
-ngOnInit(){
-   // this.recupererId();
-    this.route.params.subscribe(data => this.id = data['param']);
-    this.route.queryParams.subscribe(data => this.options.push(data));
-    console.log(this.options);
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private service: SuggestionService
+  ) {}
 
-  //this.sugg = this.suggS.getSuggById(this.id);
-  this.suggS.getSuggById(this.id).subscribe(data => {
-  this.sugg = data;
-});
-
+  ngOnInit(): void {
+    this.id = Number(this.route.snapshot.params['id']);
+    this.service.getSuggestionById(this.id).subscribe(data => {
+      this.sugg = data;
+    });
   }
-  like(id: number): void {
-    const suggestion = this.suggestions.find(s => s.id === id);
-    if (suggestion) {
-      suggestion.nbrLike++;
-    } 
+
+  delete(): void {
+    this.service.deleteSuggestion(this.id).subscribe(() => {
+      this.router.navigate(['/suggestions']);
+    });
   }
-  // recupererId(){
-  // this.id = this.route.snapshot.params['param'];
-  // }
 
-  
+  update(): void {
+    this.router.navigate(['/suggestions/edit', this.id]);
+  }
 
-  back(){
-    this.r.navigate(['suggestions']);
-    
+  back(): void {
+    this.router.navigate(['/suggestions']);
   }
 }

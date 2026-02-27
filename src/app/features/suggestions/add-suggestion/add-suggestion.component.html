@@ -1,1 +1,40 @@
-<p>add-suggestion works!</p>
+<div class="container mt-4">
+  <h2>{{ isEditMode ? 'Modifier' : 'Ajouter' }} une Suggestion</h2>
+
+  <form #f="ngForm" (ngSubmit)="save(f)">
+
+    <div class="mb-3">
+      <label>Titre</label>
+      <input type="text" class="form-control" name="title"
+             [(ngModel)]="suggestion.title" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea class="form-control" name="description"
+                [(ngModel)]="suggestion.description" required></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Catégorie</label>
+      <input type="text" class="form-control" name="category"
+             [(ngModel)]="suggestion.category" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Statut</label>
+      <input type="text" class="form-control" name="status"
+             [(ngModel)]="suggestion.status" required />
+    </div>
+
+    <div class="mb-3">
+      <label>Date</label>
+      <input type="date" class="form-control" name="date"
+             [(ngModel)]="suggestion.date" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary me-2">💾 Enregistrer</button>
+    <a routerLink="/suggestions" class="btn btn-secondary">Annuler</a>
+
+  </form>
+</div>
